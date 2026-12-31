@@ -1,0 +1,15 @@
+{
+  "name": "pipe-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline Y86-64 SEQ, SEQ+, PIPE-, and PIPE visualizer",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "check": "node build.mjs && node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

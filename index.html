@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PIPE Lab · Y86-64 流水线可视化</title>
+  <link rel="stylesheet" href="./styles/style.css" />
+  <link rel="stylesheet" href="./styles/enhancements.css" />
+  <link rel="stylesheet" href="./styles/architectures.css" />
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">P</span><div><strong>PIPE Lab</strong><small>Y86-64 流水线可视化</small></div></div><div class="tag">独立模拟 · 逐周期解释</div></header>
+  <main class="layout">
+    <section class="hero"><div><p class="eyebrow">CS:APP · 处理器结构对比</p><h1>看见每一条指令<br><em>如何穿过处理器</em></h1><p>切换 SEQ、SEQ+、PIPE− 与 PIPE，逐周期观察五个处理步骤，并比较暂停、转发和总体周期数。</p></div><div class="hero-stats"><div><strong>F → D → E → M → W</strong><span>五个处理步骤</span></div><div><strong id="hero-cycle">0</strong><span>当前周期</span></div></div></section>
+    <section class="workspace">
+      <aside class="editor card"><div class="section-head"><div><p class="eyebrow">01 / PROGRAM</p><h2>程序输入</h2></div><button id="load" class="primary">装入程序</button></div><label class="field-label" for="example">内置案例</label><select id="example"><option value="基础流动">基础流动</option><option value="数据转发">数据转发</option><option value="load/use 暂停">load/use 暂停</option><option value="分支预测失败">分支预测失败</option><option value="调用与返回">调用与返回</option><option value="栈指针转发">栈指针转发</option><option value="组合 A：预测失败 + ret">组合 A：预测失败 + ret</option><option value="组合 B：load/use + ret">组合 B：load/use + ret</option></select><div class="editor-top"><span>Y86-64 汇编</span><span>支持标签、.pos、.align、.byte、.long、.quad、.zero</span></div><textarea id="source" spellcheck="false" aria-label="Y86-64 程序源码"></textarea><p id="error" class="error" role="alert"></p><div class="hint"><strong>提示</strong><span>修改代码后点击“装入程序”。内存地址范围为 0x0000–0xffff。</span></div><div class="listing-head"><strong>机器码列表</strong><span>按小端序显示</span></div><div id="listing" class="listing"></div></aside>
+      <div class="visual-area"><section class="controls card"><div class="control-title"><p class="eyebrow">02 / SIMULATION</p><h2>运行控制</h2></div><label class="architecture-picker">架构<select id="architecture"><option value="SEQ">SEQ</option><option value="SEQ+">SEQ+</option><option value="PIPE-">PIPE−</option><option value="PIPE" selected>PIPE</option></select></label><div class="buttons"><button id="reset" title="重置">↺ <span>重置</span></button><button id="prev" title="上一周期">← <span>上一步</span></button><button id="next" class="primary" title="下一周期">下一步 →</button><button id="play" title="自动播放">▶ <span>播放</span></button></div><div class="cycle-readout"><span>周期 <b id="cycle">0</b></span><span id="run-status" class="status-pill">就绪</span></div></section>
+      <section class="architecture-note card"><strong id="architecture-name">PIPE</strong><span id="architecture-summary">五级流水线，使用数据转发。</span></section>
+      <section class="pipeline card"><div class="section-head"><div><p class="eyebrow">03 / STAGES</p><h2 id="stage-heading">当前流水线</h2></div><span class="legend"><i class="dot stall"></i> 暂停 <i class="dot bubble"></i> 气泡</span></div><div id="stage-grid" class="stage-grid"></div><div id="pc-line" class="pc-line">取指 PC：—</div></section>
+      <section class="signals card"><div class="section-head"><div><p class="eyebrow">04 / SIGNALS</p><h2>数据通路与控制信号</h2></div></div><div id="datapath" class="datapath"></div><div id="signal-grid" class="signal-grid"></div></section>
+      <section class="explain card"><div class="section-head"><div><p class="eyebrow">05 / WHY</p><h2>本周期发生了什么</h2></div></div><div id="reasons" class="reason-list"></div></section></div>
+    </section>
+    <section class="comparison card"><div class="section-head"><div><p class="eyebrow">06 / COMPARISON</p><h2>同一程序 · 四种架构</h2></div><span class="muted">周期数是教学模型的逻辑周期，不能当作真实硬件耗时</span></div><div id="comparison" class="comparison-grid"></div></section>
+    <section class="lower"><section class="timeline card"><div class="section-head"><div><p class="eyebrow">07 / HISTORY</p><h2>指令时序</h2></div><span class="muted">× 表示错误路径撤销；点击列头跳转</span></div><div id="timeline" class="table-wrap"></div></section><section class="state card"><div class="section-head"><div><p class="eyebrow">08 / MACHINE STATE</p><h2>寄存器与条件码</h2></div><button id="format" class="tiny">显示十进制</button></div><div id="flags" class="flags"></div><div id="registers" class="registers"></div><div class="memory-block"><div class="memory-head"><h3>内存观察</h3><input id="mem-address" value="0x300" aria-label="内存地址" /><button id="mem-read" class="tiny">读取</button></div><div id="memory-value" class="memory-value">—</div></div></section></section>
+  </main>
+  <footer>PIPE Lab · 独立教学模拟器 · 汇编源码按支持的子集解析</footer>
+  <script defer src="./app.bundle.js"></script>
+</body>
+</html>
